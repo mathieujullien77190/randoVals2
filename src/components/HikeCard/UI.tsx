@@ -1,10 +1,11 @@
 import BulletList from '@/components/UI/BulletList'
 import Chip from '@/components/UI/Chip'
 import LinkButton from '@/components/UI/LinkButton'
+import { MAPS_BUTTON_CLASS } from './constants'
 import { withUnit } from './helpers'
 import type { HikeCardUIProps } from './types'
 
-const HikeCardUI = ({ hike, badgeClass, cancelled, cardClass, phones, leaders }: HikeCardUIProps) => (
+const HikeCardUI = ({ hike, badgeClass, cancelled, cardClass, phones, mapsLink, leaders }: HikeCardUIProps) => (
   <article className={cardClass}>
     <header className="flex items-center gap-2">
       <Chip strong colorClass={badgeClass}>{hike.type || 'Sortie'}</Chip>
@@ -25,7 +26,14 @@ const HikeCardUI = ({ hike, badgeClass, cancelled, cardClass, phones, leaders }:
       {hike.meetingPoint && (
         <div>
           <dt className="inline font-semibold">Départ : </dt>
-          <dd className="inline">{hike.meetingPoint}</dd>
+          <dd className="inline">
+            {hike.meetingPoint}
+            {mapsLink && (
+              <a href={mapsLink} target="_blank" rel="noreferrer" className={MAPS_BUTTON_CLASS} aria-label="Ouvrir dans Google Maps" title="Ouvrir dans Google Maps">
+                🗺️
+              </a>
+            )}
+          </dd>
         </div>
       )}
     </dl>

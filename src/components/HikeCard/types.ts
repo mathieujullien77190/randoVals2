@@ -26,6 +26,8 @@ export interface HikeCardUIProps {
   cancelled: boolean
   cardClass: string
   phones: PhoneLink[]
+  /** Absent si le lieu de départ ne contient pas de point GPS. */
+  mapsLink?: string
   /** Vide si la cellule contient une annulation plutôt que des noms. */
   leaders: string[]
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardClass, badgeClass, isCancelled, toPhoneLinks, withUnit } from '@/components/HikeCard/helpers'
+import { cardClass, badgeClass, isCancelled, toMapsLink, toPhoneLinks, withUnit } from '@/components/HikeCard/helpers'
 import { toLeaders } from '@/components/HikeCard/leaders'
 import type { Filters } from '@/components/Filters'
 import { DEFAULT_FILTERS } from '@/components/Planning/constants'
@@ -139,5 +139,19 @@ describe('toLeaders', () => {
     ['Anne Durand $ Guy    et Zoé Petit', ['Anne Durand', 'Guy', 'Zoé Petit']],
   ])('« %s »', (raw, expected) => {
     expect(toLeaders(raw)).toEqual(expected)
+  })
+})
+
+describe('toMapsLink', () => {
+  const base = 'https://www.google.com/maps/search/?api=1&query='
+
+  it('lit un point GPS avec des points ou des virgules décimales', () => {
+    expect(toMapsLink('Parking GPS :44.8399, 3.8197')).toBe(`${base}44.8399,3.8197`)
+    expect(toMapsLink('Parking 45,081509, 3,893378')).toBe(`${base}45.081509,3.893378`)
+    expect(toMapsLink('GPS : 45.0895,3.7440')).toBe(`${base}45.0895,3.7440`)
+  })
+
+  it('ne renvoie rien sans point GPS', () => {
+    expect(toMapsLink('Parking D 28, 12,200 kms')).toBeUndefined()
   })
 })

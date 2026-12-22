@@ -18,3 +18,6 @@ export const DEFAULT_ACCENT_CLASS = 'border-l-stone-400'
 
 export const CARD_CLASS = 'min-w-0 wrap-anywhere rounded-l rounded-r-2xl border-l-8 bg-white p-4 shadow-md'
 export const CANCELLED_CARD_CLASS = 'min-w-0 wrap-anywhere rounded-l rounded-r-2xl border-l-8 bg-red-50 p-4 shadow-lg'
+
+export const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query='
+export const MAPS_BUTTON_CLASS = 'ml-2 inline-flex size-9 items-center justify-center rounded-full bg-emerald-100 align-middle text-lg active:bg-emerald-300'

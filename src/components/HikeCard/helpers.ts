@@ -1,4 +1,4 @@
-import { ACCENT_CLASSES, BADGE_CLASSES, CANCELLED_CARD_CLASS, CARD_CLASS, DEFAULT_ACCENT_CLASS, DEFAULT_BADGE_CLASS } from './constants'
+import { ACCENT_CLASSES, BADGE_CLASSES, CANCELLED_CARD_CLASS, CARD_CLASS, DEFAULT_ACCENT_CLASS, DEFAULT_BADGE_CLASS, MAPS_URL } from './constants'
 import type { Hike, PhoneLink } from './types'
 
 export const badgeClass = (type: string): string => BADGE_CLASSES[type.toLowerCase()] ?? DEFAULT_BADGE_CLASS
@@ -15,3 +15,14 @@ export const cardClass = (type: string, cancelled: boolean): string =>
 /** Ajoute l'unité à un nombre saisi seul : « 30 » devient « 30 km », « 30 km » reste tel quel. */
 export const withUnit = (value: string, unit: string): string =>
   /^\d+([.,]\d+)?$/.test(value) ? `${value} ${unit}` : value
+
+/**
+ * Lien Google Maps (ouvre l'application sur téléphone) si le texte contient un point GPS,
+ * avec des points ou des virgules décimales : « 44.8399, 3.8197 » ou « 45,081509, 3,893378 ».
+ */
+export const toMapsLink = (text: string): string | undefined => {
+  const match = text.match(/(-?\d{1,2}[.,]\d{3,})[\s,;]+(-?\d{1,3}[.,]\d{3,})/)
+  if (!match) return undefined
+  const [latitude, longitude] = [match[1], match[2]].map((value) => value.replace(',', '.'))
+  return `${MAPS_URL}${latitude},${longitude}`
+}
