@@ -29,8 +29,8 @@ const HikeCardUI = ({ hike, badgeClass, cancelled, cardClass, phones, mapsLink, 
           <dd className="inline">
             {hike.meetingPoint}
             {mapsLink && (
-              <a href={mapsLink} target="_blank" rel="noreferrer" className={MAPS_BUTTON_CLASS} aria-label="Ouvrir dans Google Maps" title="Ouvrir dans Google Maps">
-                🗺️
+              <a href={mapsLink} target="_blank" rel="noreferrer" className={MAPS_BUTTON_CLASS} aria-label="Carte : ouvrir dans Google Maps" title="Ouvrir dans Google Maps">
+                🗺️ Carte
               </a>
             )}
           </dd>

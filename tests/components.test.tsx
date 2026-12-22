@@ -22,10 +22,10 @@ const hike: Hike = {
 describe('HikeCard', () => {
   it('propose Google Maps seulement avec un point GPS', () => {
     const { rerender } = render(<HikeCard hike={hike} />)
-    expect(screen.queryByRole('link', { name: 'Ouvrir dans Google Maps' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Carte : ouvrir dans Google Maps' })).toBeNull()
 
     rerender(<HikeCard hike={{ ...hike, meetingPoint: 'Parking GPS : 45.0895,3.7440' }} />)
-    expect(screen.getByRole('link', { name: 'Ouvrir dans Google Maps' }).getAttribute('href')).toContain('45.0895,3.7440')
+    expect(screen.getByRole('link', { name: 'Carte : ouvrir dans Google Maps' }).getAttribute('href')).toContain('45.0895,3.7440')
   })
 
   it('affiche toute la rando', () => {
